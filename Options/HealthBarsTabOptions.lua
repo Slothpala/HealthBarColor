@@ -133,6 +133,26 @@ options.args.HealthBarColor_player.args["HideTotemFrame"] =
   get = "GetModuleStatus",
   set = "SetModuleStatus",
 }
+--Target
+options.args.HealthBarColor_target.args["BiggerTargetHealthBar"] =
+{
+  order = 4,
+  name = L["BiggerTargetHealthBar_name"],
+  desc = L["BiggerTargetHealthBar_desc"],
+  type = "toggle",
+  get = "GetModuleStatus",
+  set = "SetModuleStatus",
+}
+--Focus
+options.args.HealthBarColor_focus.args["BiggerFocusHealthBar"] =
+{
+  order = 4,
+  name = L["BiggerFocusHealthBar_name"],
+  desc = L["BiggerFocusHealthBar_desc"],
+  type = "toggle",
+  get = "GetModuleStatus",
+  set = "SetModuleStatus",
+}
 
 
 function addon:GetHealthBarsTabOptions()

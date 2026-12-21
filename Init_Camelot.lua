@@ -14,6 +14,10 @@ addonTable.texturePaths =
   biggerPetHealthBarFrameTexture = "Interface\\AddOns\\HealthBarColor\\Media\\Textures\\BiggerPetHealthBar_Camelot_FrameTexture.tga",
   biggerPetHealthBarFill = "Interface\\AddOns\\HealthBarColor\\Media\\Textures\\BiggerPetHealthBar_Camelot_HealthBar.tga",
   biggerPetHealthBarMask = "Interface\\AddOns\\HealthBarColor\\Media\\Textures\\BiggerPetHealthBar_Camelot_HealthMask.tga",
+  --BiggerTargetHealthBar / BiggerFocusHealthBar (rare targets get the Forever frame as well)
+  biggerTargetHealthBarCamelotFrameTexture = "Interface\\AddOns\\HealthBarColor\\Media\\Textures\\BiggerHealthBar_Camelot_TargetFrame.tga",
+  biggerTargetHealthBarCamelotMask = "Interface\\AddOns\\HealthBarColor\\Media\\Textures\\BiggerHealthBar_Camelot_TargetFrameMask.tga",
+  biggerTargetHealthBarCamelotFill = "Interface\\AddOns\\HealthBarColor\\Media\\Textures\\BiggerHealthBar_Camelot_TargetHealthBar.tga",
   portraitIcon = "Interface\\AddOns\\HealthBarColor\\Media\\Textures\\Icon.tga",
 }
 

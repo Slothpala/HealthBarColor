@@ -9,6 +9,7 @@
   <Script file="Modules\_shared_\Textures.lua"/>
   <Script file="Modules\_shared_\MinimapButton.lua"/>
   <Script file="Modules\_shared_\BiggerPetHealthBar.lua"/>
+  <Script file="Modules\_shared_\BiggerTargetHealthBar.lua"/>
   <Script file="Modules\_shared_\Glow.lua"/>
   <Script file="Modules\_shared_\HideClassPowerBar.lua"/>
   <Script file="Modules\_shared_\DebuffHighlight.lua"/>

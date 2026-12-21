@@ -16,8 +16,8 @@
   - While active, the replacement bar is the unit's hbc_unit.healthBar / healthBarTexture / healthBarMask, so all
     modules style the visible bar. Modules that already styled the previous bar are reloaded.
   - The health texts are moved into an own text layer above the replacement bar. The text layer covers the full
-    area of the bar that is shown, so the texts keep Blizzard's offsets in both modes. Their anchors come from the layout and are
-    not read back: GetPoint may return nothing or secret values.
+    area of the bar that is shown (minus the layout's textInsets), so the texts keep Blizzard's offsets in both modes.
+    Their anchors come from the layout and are not read back: GetPoint may return nothing or secret values.
   - Heal prediction, absorbs and heal absorbs are drawn on the replacement bar (see "Heal prediction" below).
     Blizzard's own segments and glows belong to its bar and are hidden with it.
   - The layout describes the full bar area, like Blizzard's health bar container. A temporary max health loss
@@ -51,8 +51,12 @@
         divider = { atlas = atlas, maskAtlas = atlas, shadowAtlas = atlas, barHeight = height },
       },
       -- Optional, defaults to the PlayerFrame's: Blizzard's anchors of the health texts relative to the health bar
-      -- container (see the frame's XML). Used in the text layer and when the texts are given back.
+      -- container (see the frame's XML). Used in the text layer and when the texts are given back. The keys are
+      -- hbc_unit keys or parentKeys of Blizzard's container (e.g. DeadText).
       textAnchors = { healthTextLeft = { "LEFT", 2, 0 }, healthTextMiddle = { "CENTER", 0, 0 }, healthTextRight = { "RIGHT", -2, 0 } },
+      -- Optional: horizontal insets of the text layer from the bar area while the replacement is shown (positive is
+      -- inwards). Lets the texts keep Blizzard's offsets where the area is wider than Blizzard's container.
+      textInsets = { left = 0, right = 0 },
     }
 
   Adding another unit frame: create a module that builds the layout for that frame (and its frame art if needed),
@@ -240,6 +244,9 @@ function ReplacementHealthBarMixin:SetLayout(layout)
   self:SetPredictionLayout(layout)
   self:SetTempMaxHealthLossLayout(layout)
   self:UpdateTempMaxHealthLoss()
+  if self.showingReplacement then
+    self:AnchorTextLayer()
+  end
 end
 
 function ReplacementHealthBarMixin:ApplyDefaultFill()
@@ -264,7 +271,7 @@ end
 function ReplacementHealthBarMixin:AnchorHealthTexts(parent)
   local textAnchors = self.layout.textAnchors or defaultTextAnchors
   for key, anchor in pairs(textAnchors) do
-    local text = self.hbc_unit[key]
+    local text = self.hbc_unit[key] or self.blizzardContainer[key]
     if text then
       local point, x, y = unpack(anchor)
       text:SetParent(parent)
@@ -344,10 +351,22 @@ function ReplacementHealthBarMixin:ShowReplacement()
   self:UpdateTempMaxHealthLoss()
   self:SyncValues()
   self.area:Show()
-  self.textLayer:ClearAllPoints()
-  self.textLayer:SetAllPoints(self.area)
+  self:AnchorTextLayer()
   for _, region in ipairs(self.blizzardRegions) do
     region:SetAlpha(0)
+  end
+end
+
+-- Combat safe. The text layer covers the bar area while the replacement is shown, narrowed by the layout's insets.
+function ReplacementHealthBarMixin:AnchorTextLayer()
+  local textLayer, area = self.textLayer, self.area
+  local insets = self.layout.textInsets
+  textLayer:ClearAllPoints()
+  if insets then
+    textLayer:SetPoint("TOPLEFT", area, "TOPLEFT", insets.left, 0)
+    textLayer:SetPoint("BOTTOMRIGHT", area, "BOTTOMRIGHT", -insets.right, 0)
+  else
+    textLayer:SetAllPoints(area)
   end
 end
 

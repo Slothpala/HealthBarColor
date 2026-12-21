@@ -121,6 +121,12 @@ L["BiggerHealthBar_desc"] = "Resizes the player's health bar to cover the entire
 --BiggerPetHealthBar
 L["BiggerPetHealthBar_name"] = "BiggerHealthBar"
 L["BiggerPetHealthBar_desc"] = "Resizes the pet's health bar to cover the health and power area of the pet frame. Hides the pet's power bar."
+--BiggerTargetHealthBar
+L["BiggerTargetHealthBar_name"] = "BiggerHealthBar"
+L["BiggerTargetHealthBar_desc"] = "Resizes the target's health bar to cover the health and power area of the target frame. Hides the target's power bar."
+--BiggerFocusHealthBar
+L["BiggerFocusHealthBar_name"] = "BiggerHealthBar"
+L["BiggerFocusHealthBar_desc"] = "Resizes the focus' health bar to cover the health and power area of the focus frame. Hides the focus' power bar."
 --PartyColor
 L["PartyColor_name"] = "PartyColor"
 L["PartyColor_desc"] = "Enable class colors for party frames (non raid style)."

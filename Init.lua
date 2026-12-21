@@ -11,6 +11,9 @@ addonTable.texturePaths =
   biggerPetHealthBarFrameTexture = "Interface\\AddOns\\HealthBarColor\\Media\\Textures\\BiggerPetHealthBar_FrameTexture.tga",
   biggerPetHealthBarMask = "Interface\\AddOns\\HealthBarColor\\Media\\Textures\\BiggerPetHealthBar_HealthMask.tga",
   biggerPetHealthBarStatus = "Interface\\AddOns\\HealthBarColor\\Media\\Textures\\BiggerPetHealthBar_Status.tga",
+  --BiggerTargetHealthBar / BiggerFocusHealthBar
+  biggerTargetHealthBarFrameTexture = "Interface\\AddOns\\HealthBarColor\\Media\\Textures\\BiggerHealthBar_TargetFrame.tga",
+  biggerTargetHealthBarMask = "Interface\\AddOns\\HealthBarColor\\Media\\Textures\\BiggerHealthBar_TargetFrameMask.tga",
   portraitIcon = "Interface\\AddOns\\HealthBarColor\\Media\\Textures\\Icon.tga",
 }
 

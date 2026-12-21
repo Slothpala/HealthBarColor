@@ -122,6 +122,12 @@ L["BiggerHealthBar_desc"] = "调整玩家生命条尺寸，覆盖整个内部框
 --BiggerPetHealthBar
 L["BiggerPetHealthBar_name"] = "增大生命条"
 L["BiggerPetHealthBar_desc"] = "调整宠物生命条尺寸，覆盖宠物框体的生命和能量区域。隐藏宠物的能量条。"
+--BiggerTargetHealthBar
+L["BiggerTargetHealthBar_name"] = "增大生命条"
+L["BiggerTargetHealthBar_desc"] = "调整目标生命条尺寸，覆盖目标框体的生命和能量区域。隐藏目标的能量条。"
+--BiggerFocusHealthBar
+L["BiggerFocusHealthBar_name"] = "增大生命条"
+L["BiggerFocusHealthBar_desc"] = "调整焦点目标生命条尺寸，覆盖焦点目标框体的生命和能量区域。隐藏焦点目标的能量条。"
 --PartyColor
 L["PartyColor_name"] = "队伍颜色"
 L["PartyColor_desc"] = "为队伍框体启用职业颜色（非团队样式）。"
