@@ -73,3 +73,12 @@ end
 function HealthBarColor_OnAddonCompartmentClick()
   addon:SlashCommand()
 end
+
+-- WoW Forever: TargetFrameMixin:OnLoad (Blizzard_UnitFrame\Camelot\TargetFrame.lua) anchors the InCombat flash to
+-- TargetFrame instead of the frame itself, so the focus frame's glow is shown on the target frame. The boss frames
+-- anchor theirs again after it, the focus frame does not. Nothing anchors it later, a texture can be moved in combat.
+if addonTable.isCamelot then
+  local focusContainer = FocusFrame.TargetFrameContainer
+  focusContainer.Flash:ClearAllPoints()
+  focusContainer.Flash:SetPoint("CENTER", focusContainer, "CENTER", -1, 1)
+end
