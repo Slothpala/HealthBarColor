@@ -3,6 +3,9 @@
 #### Added
 * BiggerHealthBar for the target and focus frame (retail and Forever): the health bar covers the health and power area, the power bar is hidden. Enable it in the target and focus sections of the HealthBars tab.
 
+#### Updated
+* Background Textures: the power bars get a background as well, including the player's alternate power bar.
+
 #### Fixes
 * Forever: the focus frame's combat glow is shown on the focus frame instead of the target frame (Blizzard bug).
 
