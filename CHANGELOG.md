@@ -1,4 +1,11 @@
 # **Changelog**
+### Version [3.12.0] - 2026-12-21
+#### Updated
+* The options are now a separate addon (HealthBarColorOptions) that is included in the download and only loaded when you open the options. HealthBarColor also works with it disabled. Your settings are kept.
+
+#### Fixes
+* Profile import: the error message for an invalid import string is no longer cleared by an immediate UI reload.
+
 ### Version [3.11.0] - 2026-12-21
 #### Added
 * BiggerHealthBar for the target and focus frame (retail and Forever): the health bar covers the health and power area, the power bar is hidden. Enable it in the target and focus sections of the HealthBars tab.
