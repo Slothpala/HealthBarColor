@@ -138,7 +138,7 @@ L["HideTotemFrame_name"] = "HideTotemFrame"
 L["HideTotemFrame_desc"] = "Hide the totem indicators around the player frame."
 --BackgroundTextures
 L["BackgroundTextures_name"] = "Background Textures"
-L["BackgroundTextures_desc"] = "Create background Textures beneath health bars."
+L["BackgroundTextures_desc"] = "Create background Textures beneath health and power bars."
 L["Texture"] = true
 --DebuffColor
 L["DebuffColor_name"] = "DebuffHighlight"

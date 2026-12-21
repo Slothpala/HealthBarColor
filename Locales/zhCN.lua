@@ -139,7 +139,7 @@ L["HideTotemFrame_name"] = "隐藏图腾框"
 L["HideTotemFrame_desc"] = "隐藏玩家框体周围的图腾指示器。"
 --BackgroundTextures
 L["BackgroundTextures_name"] = "背景材质"
-L["BackgroundTextures_desc"] = "在生命条下方创建背景材质。"
+L["BackgroundTextures_desc"] = "在生命条和能量条下方创建背景材质。"
 L["Texture"] = "材质"
 --DebuffColor
 L["DebuffColor_name"] = "减益高亮"

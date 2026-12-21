@@ -17,6 +17,7 @@ local hbc_unit =
   --healthBar
   --healthBarTexture
   --powerBar
+  --powerBarMask
   --powerBarTexture
   --nameText
   --healthTextLeft
