@@ -1,5 +1,5 @@
 # **Changelog**
-### Version [Unreleased]
+### Version [3.11.0] - 2026-12-21
 #### Added
 * BiggerHealthBar for the target and focus frame (retail and Forever): the health bar covers the health and power area, the power bar is hidden. Enable it in the target and focus sections of the HealthBars tab.
 
