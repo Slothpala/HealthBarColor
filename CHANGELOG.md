@@ -1,5 +1,5 @@
 # **Changelog**
-### Version [3.12.0] - 2026-12-21
+### Version [3.12.0-alpha] - 2026-12-21
 #### Updated
 * The options are now a separate addon (HealthBarColorOptions) that is included in the download and only loaded when you open the options. HealthBarColor also works with it disabled. Your settings are kept.
 
