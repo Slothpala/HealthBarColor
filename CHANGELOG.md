@@ -1,4 +1,11 @@
 # **Changelog**
+### Version [Unreleased]
+#### Added
+* BiggerHealthBar for the target and focus frame (retail and Forever): the health bar covers the health and power area, the power bar is hidden. Enable it in the target and focus sections of the HealthBars tab.
+
+#### Fixes
+* Forever: the focus frame's combat glow is shown on the focus frame instead of the target frame (Blizzard bug).
+
 ### Version [3.10.0] - 2026-12-16
 #### Added
 * DebuffHighlight is back (retail and Forever): the player's health bar is highlighted in the debuff color while you have a debuff that you can dispel. Choose between a fill and a gradient overlay with an optional pulsing glow, and test it with a debuff type of your choice. Enable it in the Modules tab.
