@@ -17,6 +17,7 @@ function addon:ShareProfile()
   return encoded_profile
 end
 
+-- Returns true if the profile was imported. The new settings are applied by ReloadUI or ReloadConfig.
 function addon:ImportProfile(input)
   --validate input
   --empty?
@@ -39,11 +40,12 @@ function addon:ImportProfile(input)
   --AceSerialize
   --deserialize the profile and overwirte the current values
   local valid, imported_Profile = self:Deserialize(uncompressed_profile)
-  if valid and imported_Profile then
+  if not valid or type(imported_Profile) ~= "table" then
+    self:Print(L["invalid_profile_error"])
+    return
+  end
   for i,v in pairs(imported_Profile) do
     self.db.profile[i] = CopyTable(v)
   end
-  else
-    self:Print(L["invalid_profile_error"])
-  end
+  return true
 end

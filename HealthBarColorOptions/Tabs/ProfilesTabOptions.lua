@@ -44,8 +44,10 @@ local options =
               return addon:ShareProfile()
           end,
           set = function(self, input)
-              addon:ImportProfile(input)
-              ReloadUI()
+              -- No reload on an invalid input, it would clear the error message in the chat.
+              if addon:ImportProfile(input) then
+                ReloadUI()
+              end
           end,
         },
       },
