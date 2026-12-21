@@ -1,0 +1,25 @@
+## Interface: 120000, 120001, 120005, 120007, 120100, 120105, 120107, 16001
+## Title: HealthBarColor Options
+## Author: Slothpala
+## LoadOnDemand: 1
+## Dependencies: HealthBarColor
+## OptionalDeps: Ace3, AceGUI-3.0-SharedMediaWidgets, LibDDI-1.0
+## IconTexture: Interface\AddOns\HealthBarColor\Media\Textures\Icon.tga
+
+embeds.xml
+locales.xml
+
+Init.lua
+OptionsHandler.lua
+OptionsFrame.lua
+
+Tabs\HealthBarsTabOptions.lua
+Tabs\FontsTabOptions.lua
+Tabs\ModulesTabOptions.lua
+Tabs\ColorsTabOptions.lua
+Tabs\ProfilesTabOptions.lua
+
+# Preparation for a new FrameColor.
+# Skins\FrameColorSkin.lua
+
+HealthBarColorOptions.lua

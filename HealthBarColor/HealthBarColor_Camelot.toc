@@ -1,0 +1,32 @@
+## Interface: 16001
+## Title: HealthBarColor
+## Author: Slothpala
+## SavedVariables: HealthBarColorDB
+## OptionalDeps: Ace3, LibDeflate, LibDBIcon-1.0, LibDualSpec-1.0, LibSharedMedia-3.0
+## AddonCompartmentFunc: HealthBarColor_OnAddonCompartmentClick
+## IconTexture: Interface\AddOns\HealthBarColor\Media\Textures\Icon.tga
+## X-Curse-Project-ID: 682398
+
+Init_Camelot.lua
+
+embeds.xml
+locales.xml
+
+Core.lua
+DB.lua
+
+Prototypes\HBC_Unit.lua
+
+Utils\AddonColors.lua
+Utils\Helper.lua
+Utils\HookRegistry.lua
+Utils\CombatLockdownRegistry.lua
+Utils\ProfileSharing.lua
+
+OptionsUI.lua
+
+UnitManager.lua
+Prototypes\ReplacementHealthBar.lua
+Prototypes\FontModule.lua
+
+modules_Camelot.xml
