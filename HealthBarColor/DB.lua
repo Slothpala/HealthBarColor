@@ -3,10 +3,14 @@ local addon = addonTable.addon
 
 --[[
   HealthBars:
+    HealthBarColor_global is used by all units, a unit only uses its own settings if overrideGlobal is set.
+    The global color mode is one of the extended color modes.
     colorModes basic:
     1 = class
     2 = blizzard green (has no effect when also playing with custom textures and will then just default to 0,1,0)
     3 = custom
+    4 = Health Value
+    5 = reaction (boss only)
     colorModes extended:
     1 = class/reaction
     2 = reaction
@@ -39,6 +43,7 @@ local defaults = {
     {
       --HealthBars
       enabled = false,
+      overrideGlobal = false,
       colorMode = 1,
       customColorStart =
       {
@@ -109,6 +114,12 @@ local defaults = {
         a = 1,
       },
     },
+    HealthBarColor_global =
+    {
+      colorMode = 1,
+      customColorStart = { r = 0, g = 0, b = 0, a = 1 },
+      customColorEnd = { r = 1, g = 1, b = 1, a = 1 },
+    },
     HealthBarColor_player =
     {
       enabled = true,
@@ -116,6 +127,7 @@ local defaults = {
     HealthBarColor_pet =
     {
       enabled = true,
+      overrideGlobal = true,
       colorMode = 2,
     },
     HealthBarColor_target =
@@ -1024,10 +1036,57 @@ function addon:GetDefaultDbValues()
 end
 
 
+-- Profiles from before the global health bar settings only have settings for each unit. Units that would look different
+-- with the global defaults get their own settings as an override. Works on raw profiles, without the defaults of AceDB.
+function addon:MigrateHealthBarSettings(profile)
+  if profile.HealthBarColor_global then
+    return
+  end
+  local globalColorMode = defaults.profile.HealthBarColor_global.colorMode
+  for name, unitDefaults in pairs(defaults.profile) do
+    if name ~= "HealthBarColor_global" and name:match("^HealthBarColor_") then
+      local settings = profile[name]
+      local colorMode = settings and settings.colorMode or globalColorMode
+      -- Units with a default color mode of their own (pet, boss) never looked like the global default.
+      if unitDefaults.colorMode or colorMode ~= globalColorMode then
+        profile[name] = settings or {}
+        profile[name].overrideGlobal = true
+      end
+    end
+  end
+end
+
+-- Has to run before AceDB is created. Runs only once, profiles that are created later start with the new defaults.
+local function migrateSavedProfiles()
+  local db = HealthBarColorDB
+  if not db or (db.global and db.global.healthBarSettingsMigrated) then
+    return
+  end
+  db.profiles = db.profiles or {}
+  -- A profile without changed settings can be missing in profiles.
+  for _, profileName in pairs(db.profileKeys or {}) do
+    db.profiles[profileName] = db.profiles[profileName] or {}
+  end
+  for _, profile in pairs(db.profiles) do
+    addon:MigrateHealthBarSettings(profile)
+  end
+end
+
+-- Returns the settings that are in effect for the unit and whether they are the global ones.
+function addon:GetHealthBarSettings(unit)
+  local settings = self.db.profile["HealthBarColor_" .. unit]
+  if settings.overrideGlobal then
+    return settings, false
+  end
+  return self.db.profile.HealthBarColor_global, true
+end
+
 function addon:LoadDataBase()
+    migrateSavedProfiles()
     self.db = LibStub("AceDB-3.0"):New("HealthBarColorDB", defaults, true)
     --db callbacks
     self.db.RegisterCallback(self, "OnProfileChanged", "ReloadConfig")
     self.db.RegisterCallback(self, "OnProfileCopied", "ReloadConfig")
     self.db.RegisterCallback(self, "OnProfileReset", "ReloadConfig")
+    self.db.global.healthBarSettingsMigrated = true
 end

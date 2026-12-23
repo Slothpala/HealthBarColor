@@ -34,13 +34,22 @@ local function EventHandler(self, event, unit, ...)
     hbc_units["focustarget"]:FullUpdate()
   elseif event == "PLAYER_ENTERING_WORLD" then
     hbc_units["player"]:FullUpdate()
-    hbc_units["pet"]:PowerUpdate()
+    hbc_units["pet"]:FullUpdate()
+    for i = 1, 5 do
+      hbc_units["boss" .. i]:FullUpdate()
+    end
   elseif event == "UNIT_TARGET" then
     hbc_units[self.hbc_unit.UnitId .. "target"]:FullUpdate()
   elseif event == "UNIT_FACTION" then
     self.hbc_unit:FullUpdate()
-    hbc_units[self.hbc_unit.UnitId .. "target"]:FullUpdate()
-  elseif event == "UNIT_POWER_UPDATE" then
+    -- Only target and focus have a target frame.
+    local targetUnit = hbc_units[self.hbc_unit.UnitId .. "target"]
+    if targetUnit then
+      targetUnit:FullUpdate()
+    end
+  elseif event == "UNIT_PET" or event == "INSTANCE_ENCOUNTER_ENGAGE_UNIT" or event == "UNIT_TARGETABLE_CHANGED" then
+    self.hbc_unit:FullUpdate()
+  elseif event == "UNIT_POWER_UPDATE" or event == "UNIT_DISPLAYPOWER" or event == "UNIT_MAXPOWER" then
     self.hbc_unit:PowerUpdate()
   elseif event == "UPDATE_SHAPESHIFT_FORM" then
     hbc_units["player"]:PowerUpdate()
@@ -74,6 +83,17 @@ function addon:CreateAllUnits()
       elseif unitName == "target" or unitName == "focus" then
         eventFrame:RegisterUnitEvent("UNIT_TARGET", unitName)
         eventFrame:RegisterUnitEvent("UNIT_FACTION", unitName, "player")
+      elseif unitName == "pet" then
+        eventFrame:RegisterUnitEvent("UNIT_PET", "player")
+        -- On login the pet's power type can still be unknown (nil), which falls back to MANA. Blizzard's power bar
+        -- updates its type on the same events. UNIT_POWER_UPDATE is not enough, a pet with full power does not send it.
+        eventFrame:RegisterUnitEvent("UNIT_DISPLAYPOWER", unitName)
+        eventFrame:RegisterUnitEvent("UNIT_MAXPOWER", unitName)
+        eventFrame:RegisterUnitEvent("UNIT_FACTION", unitName)
+      elseif unitName:match("^boss") then
+        eventFrame:RegisterEvent("INSTANCE_ENCOUNTER_ENGAGE_UNIT")
+        eventFrame:RegisterUnitEvent("UNIT_TARGETABLE_CHANGED", unitName)
+        eventFrame:RegisterUnitEvent("UNIT_FACTION", unitName)
       end
       eventFrame:RegisterUnitEvent("UNIT_POWER_UPDATE", unitName)
       --eventFrame:RegisterUnitEvent("UNIT_HEALTH", unitName) -- Will be registered on demand.

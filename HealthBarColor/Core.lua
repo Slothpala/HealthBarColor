@@ -60,6 +60,22 @@ function addon:ReloadModule(name)
   self:EnableModule(name)
 end
 
+-- Applies changed global health bar settings to all units that do not override them.
+function addon:ReloadGlobalHealthBars()
+  -- Each health bar module reloads the Textures module, once at the end is enough here.
+  addonTable.skipTexturesReload = true
+  for unit in pairs(self:GetAllUnits()) do
+    local name = "HealthBarColor_" .. unit
+    if self:GetModule(name, true) and not self.db.profile[name].overrideGlobal then
+      self:ReloadModule(name)
+    end
+  end
+  addonTable.skipTexturesReload = false
+  if self:IsModuleEnabled("Textures") then
+    self:ReloadModule("Textures")
+  end
+end
+
 function HealthBarColor_OnAddonCompartmentClick()
   addon:ToggleOptions()
 end

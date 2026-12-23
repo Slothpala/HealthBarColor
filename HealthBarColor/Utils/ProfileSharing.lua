@@ -44,6 +44,11 @@ function addon:ImportProfile(input)
     self:Print(L["invalid_profile_error"])
     return
   end
+  if not imported_Profile.HealthBarColor_global then
+    -- Exported before the global health bar settings existed.
+    self:MigrateHealthBarSettings(imported_Profile)
+    self.db.profile.HealthBarColor_global = CopyTable(self:GetDefaultDbValues().profile.HealthBarColor_global)
+  end
   for i,v in pairs(imported_Profile) do
     self.db.profile[i] = CopyTable(v)
   end

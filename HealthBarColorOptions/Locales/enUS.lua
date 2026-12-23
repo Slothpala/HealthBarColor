@@ -14,6 +14,11 @@ L["optionClassBlizzard"] = "Class / Blizzard green"
 L["optionHealthValue"] = "Health Value"
 L["optionPower"] = "Power Type"
 L["hideOption"] = "Hide"
+--Health Bars Tab
+L["globalHealthBars_name"] = "Global"
+L["globalHealthBars_desc"] = "These settings are used by all units that do not override them below."
+L["overrideGlobal_name"] = "Override Global"
+L["overrideGlobal_desc"] = "Use individual settings for this unit instead of the global ones."
 --Color Tab Labels & Color Picker names
 L["classColors"] = "Class Colors"
 L["reactionColors"] = "Reaction Colors"

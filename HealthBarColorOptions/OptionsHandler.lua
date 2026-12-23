@@ -40,6 +40,17 @@ function handler:SetColor(info, r, g, b, a, moduleName, key)
   addon:ReloadModule(moduleName)
 end
 
+-- The global health bar settings have no module of their own, they are used by all units that do not override them.
+function handler:SetGlobalHealthBarStatus(info, value)
+  addon.db.profile.HealthBarColor_global[info[#info]] = value
+  addon:ReloadGlobalHealthBars()
+end
+
+function handler:SetGlobalHealthBarColor(info, r, g, b, a)
+  addon.db.profile.HealthBarColor_global[info[#info]] = { r = r, g = g, b = b, a = a }
+  addon:ReloadGlobalHealthBars()
+end
+
 -- Addon colors are nested one level deeper: category (e.g. classColors), entry (e.g. MAGE), key (e.g. classColorStart).
 function handler:GetAddonColor(info)
   local color = addon.db.profile.addonColors[info[#info-2]][info[#info-1]][info[#info]] or {r = 1, g = 1, b = 1, a = 1}

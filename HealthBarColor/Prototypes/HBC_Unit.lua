@@ -207,6 +207,56 @@ function hbc_unit:SetHealthBarToHealthValueColor()
   self.healthBarTexture:SetVertexColor(color:GetRGB())
 end
 
+--[[
+  Returns the function that colors the health bar and whether it has to be called on every health change.
+  colorModes extended:
+  1 = class/reaction
+  2 = reaction
+  3 = class/custom
+  4 = custom
+  5 = class/blizzard green (has no effect when also playing with custom textures and will then just default to 0,1,0)
+  6 = blizzard green (has no effect when also playing with custom textures and will then just default to 0,1,0)
+  7 = Health Value
+]]
+function hbc_unit:GetExtendedHealthBarColorUpdate(settings)
+  local colorMode = settings.colorMode
+  if colorMode == 1 then
+    return function()
+      if self.isPlayer then
+        self:SetHealthBarToClassColor()
+      else
+        self:SetHealthBarToReactionColor()
+      end
+    end, false
+  elseif colorMode == 2 then
+    return function()
+      self:SetHealthBarToReactionColor()
+    end, false
+  elseif colorMode == 3 or colorMode == 4 then
+    local startColor = CreateColor(settings.customColorStart.r, settings.customColorStart.g, settings.customColorStart.b, settings.customColorStart.a)
+    local endColor = CreateColor(settings.customColorEnd.r, settings.customColorEnd.g, settings.customColorEnd.b, settings.customColorEnd.a)
+    return function()
+      if colorMode == 3 and self.isPlayer then
+        self:SetHealthBarToClassColor()
+      else
+        self:SetHealthBarToCustomColor(startColor, endColor)
+      end
+    end, false
+  elseif colorMode == 5 or colorMode == 6 then
+    return function()
+      if colorMode == 5 and self.isPlayer then
+        self:SetHealthBarToClassColor()
+      else
+        self:RestoreHealthBarToDefault()
+      end
+    end, false
+  end
+  -- 7
+  return function()
+    self:SetHealthBarToHealthValueColor()
+  end, true
+end
+
 function hbc_unit:SetPowerBarColor()
   if addonTable.colorMixins.powerColors[self.powerToken] then
     self.powerBarTexture:SetGradient("HORIZONTAL", addonTable.colorMixins.powerColors[self.powerToken].powerColorStart, addonTable.colorMixins.powerColors[self.powerToken].powerColorEnd)

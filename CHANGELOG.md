@@ -1,10 +1,16 @@
 # **Changelog**
 ### Version [3.12.0-alpha] - 2026-12-21
+#### Added
+* Health Bars: global color settings for all units. Each unit can override them with its own settings. Existing profiles look the same as before: units that you have customized and the pet and boss frames keep their settings as an override. In new profiles only the pet frame overrides the global settings.
+* Health Bars: boss frames can be colored by reaction.
+
 #### Updated
 * The options are now a separate addon (HealthBarColorOptions) that is included in the download and only loaded when you open the options. HealthBarColor also works with it disabled. Your settings are kept.
 
 #### Fixes
 * Profile import: the error message for an invalid import string is no longer cleared by an immediate UI reload.
+* Pet and boss frames: the health bar color is updated when the pet or boss changes.
+* Hunter pets: the power bar no longer has the mana color after logging in (#40).
 
 ### Version [3.11.0] - 2026-12-21
 #### Added
