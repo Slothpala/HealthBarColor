@@ -64,15 +64,24 @@ end
 function addon:ReloadGlobalHealthBars()
   -- Each health bar module reloads the Textures module, once at the end is enough here.
   addonTable.skipTexturesReload = true
-  for unit in pairs(self:GetAllUnits()) do
-    local name = "HealthBarColor_" .. unit
-    if self:GetModule(name, true) and not self.db.profile[name].overrideGlobal then
+  for name in self:IterateModules() do
+    if name:match("^HealthBarColor_") and not self.db.profile[name].overrideGlobal then
       self:ReloadModule(name)
     end
   end
   addonTable.skipTexturesReload = false
   if self:IsModuleEnabled("Textures") then
     self:ReloadModule("Textures")
+  end
+end
+
+-- Applies changed global font settings to all units that do not override them.
+function addon:ReloadGlobalFonts()
+  for _, name in ipairs(addonTable.fontModules) do
+    local settings = self.db.profile[name]
+    if settings.enabled and not settings.overrideGlobal then
+      self:ReloadModule(name)
+    end
   end
 end
 

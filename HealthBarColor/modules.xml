@@ -14,7 +14,6 @@
   <Script file="Modules\_shared_\HideClassPowerBar.lua"/>
   <Script file="Modules\_shared_\DebuffHighlight.lua"/>
   <Script file="Modules\_shared_\Overabsorb.lua"/>
-  <Script file="Modules\_shared_\PartyColor.lua"/>
   <Script file="Modules\_shared_\HideTotemFrame.lua"/>
   <!--
   <Script file="Modules\_shared_\PersonalResourceDisplay.lua"/>

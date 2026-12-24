@@ -52,6 +52,38 @@ local textTypes =
   },
 }
 
+-- HBC_Unit methods
+local extendedColorSetters =
+{
+  name =
+  {
+    class = "SetNameToClassColor",
+    reaction = "SetNameToReactionColor",
+    custom = "SetNameToCustomColor",
+  },
+  health =
+  {
+    class = "SetHealthTextToClassColor",
+    reaction = "SetHealthTextToReactionColor",
+    custom = "SetHealthTextToCustomColor",
+  },
+}
+
+local function get_color_type(hbc_unit, colorMode)
+  if colorMode == 2 then
+    return "reaction"
+  elseif colorMode == 4 then
+    return "custom"
+  elseif hbc_unit.isPlayer then
+    return "class"
+  end
+  return colorMode == 1 and "reaction" or "custom"
+end
+
+local function get_callback_name(textTypeName)
+  return "update_" .. textTypeName .. "_font_color"
+end
+
 local fontModule = {}
 addonTable.fontModule = fontModule
 
@@ -61,8 +93,9 @@ function fontModule:ApplyFont(hbc_unit, dbObj, textTypeName)
   local text = hbc_unit[textType.text]
   local font, size, outlineMode = text:GetFont()
   local r, g, b, a = text:GetVertexColor()
-  self.defaultFonts = self.defaultFonts or {}
-  self.defaultFonts[textTypeName] =
+  self.defaultFonts = self.defaultFonts or {} -- hbc_unit -> textTypeName -> default
+  self.defaultFonts[hbc_unit] = self.defaultFonts[hbc_unit] or {}
+  self.defaultFonts[hbc_unit][textTypeName] =
   {
     font = font,
     size = size,
@@ -75,6 +108,24 @@ function fontModule:ApplyFont(hbc_unit, dbObj, textTypeName)
     dbObj[textType.size],
     addon:ConvertDbNumberToOutlinemode(dbObj[textType.outlineMode])
   )
+end
+
+--[[
+  Colors the name or health text and keeps the color updated when the unit changes.
+  name/health colorModes extended:
+  1 = class/reaction
+  2 = reaction
+  3 = class/custom
+  4 = custom
+]]
+function fontModule:ApplyExtendedTextColor(hbc_unit, textTypeName, colorMode, customColor)
+  local setters = extendedColorSetters[textTypeName]
+  local function update_color()
+    local setter = setters[get_color_type(hbc_unit, colorMode)]
+    hbc_unit[setter](hbc_unit, customColor) -- only the custom setter uses the color
+  end
+  hbc_unit.updateFullCallbacks[get_callback_name(textTypeName)] = update_color
+  update_color()
 end
 
 --[[
@@ -94,11 +145,16 @@ function fontModule:ApplyPowerTextColor(hbc_unit, dbObj)
 end
 
 function fontModule:RestoreDefaults(hbc_unit)
+  for textTypeName in pairs(extendedColorSetters) do
+    hbc_unit.updateFullCallbacks[get_callback_name(textTypeName)] = nil
+  end
   hbc_unit.updatePowerCallbacks["update_power_font_color"] = nil
-  for textTypeName, default in pairs(self.defaultFonts or {}) do
+  for textTypeName, default in pairs(self.defaultFonts and self.defaultFonts[hbc_unit] or {}) do
     local textType = textTypes[textTypeName]
     hbc_unit[textType.setFont](hbc_unit, default.font, default.size, default.outlineMode)
     hbc_unit[textType.setColor](hbc_unit, default.color)
   end
-  self.defaultFonts = nil
+  if self.defaultFonts then
+    self.defaultFonts[hbc_unit] = nil
+  end
 end

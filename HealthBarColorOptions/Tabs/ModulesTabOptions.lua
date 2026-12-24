@@ -112,16 +112,6 @@ local options = {
           set = "SetModuleStatus",
           width = moduleToggleWidth,
         },
-        PartyColor =
-        {
-          order = 9,
-          name = L["PartyColor_name"],
-          desc = L["PartyColor_desc"],
-          type = "toggle",
-          get = "GetModuleStatus",
-          set = "SetModuleStatus",
-          width = moduleToggleWidth,
-        },
         --[[
         @TODO Implement for new PersonalResourceDisplay.
         PersonalResourceDisplay =

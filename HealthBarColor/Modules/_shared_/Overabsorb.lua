@@ -22,7 +22,6 @@ function module:OnEnable()
   for _, unit in pairs(applicableUnits) do
     local hbc_unit = addon:GetUnit(unit)
     self:SetupOverabsorbBar(hbc_unit)
-    hbc_unit.eventFrame:RegisterUnitEvent("UNIT_HEALTH", unit)
     hbc_unit.eventFrame:RegisterUnitEvent("UNIT_ABSORB_AMOUNT_CHANGED", unit)
 
     local function callback()
@@ -37,7 +36,7 @@ function module:OnEnable()
       local amount, _ = healPredictionCalculator:GetDamageAbsorbs()
       hbc_unit.overabsorbBar:SetValue(amount)
     end
-    hbc_unit.updateHealthCallbacks["Overabsorb"] = callback
+    hbc_unit:SetHealthCallback("Overabsorb", callback)
     hbc_unit.updateFullCallbacks["Overabsorb"] = callback
     callback()
   end
@@ -99,6 +98,9 @@ end
 function module:OnDisable()
   for _, unit in pairs(applicableUnits) do
     local hbc_unit = addon:GetUnit(unit)
+    hbc_unit:SetHealthCallback("Overabsorb", nil)
+    hbc_unit.updateFullCallbacks["Overabsorb"] = nil
+    hbc_unit.eventFrame:UnregisterEvent("UNIT_ABSORB_AMOUNT_CHANGED")
 
     if hbc_unit.overabsorbBar then
       hbc_unit.overabsorbBar:Hide()

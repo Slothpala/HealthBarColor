@@ -16,6 +16,7 @@ Core.lua
 DB.lua
 
 Prototypes\HBC_Unit.lua
+Prototypes\PartyUnit.lua
 
 Utils\AddonColors.lua
 Utils\Helper.lua
@@ -28,5 +29,6 @@ OptionsUI.lua
 UnitManager.lua
 Prototypes\ReplacementHealthBar.lua
 Prototypes\FontModule.lua
+Prototypes\HealthBarModule.lua
 
 modules_Camelot.xml

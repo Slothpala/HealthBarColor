@@ -79,10 +79,7 @@ function module:OnEnable()
     hbc_unit.updateFullCallbacks["update_personal_resource_display_health_bar_color"] = function()
       set_health_bar_to_health_value_color()
     end
-    hbc_unit.updateHealthCallbacks["update_personal_resource_display_health_bar_color"] = function()
-      set_health_bar_to_health_value_color()
-    end
-    hbc_unit.eventFrame:RegisterUnitEvent("UNIT_HEALTH", hbc_unit.UnitId)
+    hbc_unit:SetHealthCallback("update_personal_resource_display_health_bar_color", set_health_bar_to_health_value_color)
     set_health_bar_to_health_value_color()
     health_bar_color_callback = set_health_bar_to_health_value_color
   end
@@ -106,6 +103,6 @@ function module:OnDisable()
   -- Remove callbacks
   local hbc_unit = addon:GetUnit("player")
   hbc_unit.updateFullCallbacks["update_personal_resource_display_health_bar_color"] = nil
-  hbc_unit.updateHealthCallbacks["update_personal_resource_display_health_bar_color"] = nil
+  hbc_unit:SetHealthCallback("update_personal_resource_display_health_bar_color", nil)
   hbc_unit.updatePowerCallbacks["update_personal_resource_display_power_bar_color"] = nil
 end

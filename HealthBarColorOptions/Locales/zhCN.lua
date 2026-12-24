@@ -57,15 +57,8 @@ L["targettarget"] = "目标的目标"
 L["focus"] = "焦点目标"
 L["focustarget"] = "焦点的目标"
 L["pet"] = "宠物"
-L["boss1"] = "首领1"
-L["boss2"] = "首领2"
-L["boss3"] = "首领3"
-L["boss4"] = "首领4"
-L["boss5"] = "首领5"
-L["party1"] = "队伍1"
-L["party2"] = "队伍2"
-L["party3"] = "队伍3"
-L["party4"] = "队伍4"
+L["boss"] = "首领"
+L["party"] = "队伍"
 --Powers
 L["MANA"] = "法力值"
 L["RAGE"] = "怒气值"
@@ -128,9 +121,6 @@ L["BiggerTargetHealthBar_desc"] = "调整目标生命条尺寸，覆盖目标框
 --BiggerFocusHealthBar
 L["BiggerFocusHealthBar_name"] = "增大生命条"
 L["BiggerFocusHealthBar_desc"] = "调整焦点目标生命条尺寸，覆盖焦点目标框体的生命和能量区域。隐藏焦点目标的能量条。"
---PartyColor
-L["PartyColor_name"] = "队伍颜色"
-L["PartyColor_desc"] = "为队伍框体启用职业颜色（非团队样式）。"
 --HideClassPowerBar
 L["HideClassPowerBar_name"] = "隐藏职业能量条"
 L["HideClassPowerBar_desc"] = "隐藏职业能量条（真气、灵魂碎片、连击点等）。"

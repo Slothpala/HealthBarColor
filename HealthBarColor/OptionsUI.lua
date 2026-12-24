@@ -12,8 +12,9 @@
     HealthBarColor:SetModuleEnabled(name, enabled)  saves the state and enables / disables the module.
     HealthBarColor:ReloadModule(name)               applies changed settings of an enabled module.
     HealthBarColor:ReloadGlobalHealthBars()         applies changed global health bar settings (HealthBarColor_global).
+    HealthBarColor:ReloadGlobalFonts()              applies changed global font settings (Font_global).
     HealthBarColor:ReloadConfig()                   applies changed colors (db.profile.addonColors) or a whole profile.
-    HealthBarColor:GetFontModules()                 names of the font modules, one for each unit.
+    HealthBarColor:GetFontModules()                 names of the font modules, one for each unit, party and boss.
     HealthBarColor:GetIcon()                        path of the addon icon.
     HealthBarColor:ShareProfile()                   returns the current profile as a string.
     HealthBarColor:ImportProfile(input)             returns true if the profile was imported.

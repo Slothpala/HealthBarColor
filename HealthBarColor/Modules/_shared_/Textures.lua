@@ -88,6 +88,7 @@ function module:OnDisable()
   }
   for _, hbc_unit in pairs(hbc_units) do
     hbc_unit.RestoreHealthBarToDefault = nil --Restore the meta function
+    hbc_unit:OnHealthBarTextureRemoved()
     if hbc_unit.updateFullCallbacks["update_health_bar_color"] then
       hbc_unit.updateFullCallbacks["update_health_bar_color"]()
     end

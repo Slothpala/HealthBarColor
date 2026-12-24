@@ -30,6 +30,7 @@ local hbc_unit =
   healthBarPreparedForColoring = false,
 }
 hbc_unit.metatable = { __index = hbc_unit }
+addonTable.unitPrototype = hbc_unit
 
 -- UnitSelectionType to reactionColors key. Blizzard uses the same types for the name background of the target frame.
 local selectionTypes =
@@ -59,8 +60,9 @@ local function getReaction(unitId, isPlayer)
   return "Friendly"
 end
 
-function addon:NewUnit()
-  local unit = setmetatable({}, hbc_unit.metatable)
+-- prototype is optional, e.g. addonTable.partyUnitPrototype.
+function addon:NewUnit(prototype)
+  local unit = setmetatable({}, (prototype or hbc_unit).metatable)
   unit.updateFullCallbacks = {}
   unit.updateHealthCallbacks = {}
   unit.updatePowerCallbacks = {}
@@ -122,6 +124,16 @@ function hbc_unit:HealthUpdate()
   self:GetUnitHealthData()
   for _, callback in next, self.updateHealthCallbacks do
     callback()
+  end
+end
+
+-- Called on every health change, nil removes the callback. UNIT_HEALTH is only registered while it is needed.
+function hbc_unit:SetHealthCallback(key, callback)
+  self.updateHealthCallbacks[key] = callback
+  if next(self.updateHealthCallbacks) then
+    self.eventFrame:RegisterUnitEvent("UNIT_HEALTH", self.eventUnitId)
+  else
+    self.eventFrame:UnregisterEvent("UNIT_HEALTH")
   end
 end
 
@@ -269,6 +281,10 @@ end
 function hbc_unit:SetHealthBarTexture(path)
   self.healthBar:SetStatusBarTexture(path)
   self:PrepareHealthBarTexture()
+end
+
+-- Called when the Textures module gives the health bar back to Blizzard's texture.
+function hbc_unit:OnHealthBarTextureRemoved()
 end
 
 --Path to a texture.

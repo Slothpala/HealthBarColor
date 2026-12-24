@@ -1,16 +1,23 @@
 # **Changelog**
 ### Version [3.12.0-alpha] - 2026-12-21
 #### Added
-* Health Bars: global color settings for all units. Each unit can override them with its own settings. Existing profiles look the same as before: units that you have customized and the pet and boss frames keep their settings as an override. In new profiles only the pet frame overrides the global settings.
+* Health Bars: global color settings for all units. Each unit can override them with its own settings.
+* Health Bars: party frames (non raid style) can be colored like all other units. This replaces the PartyColor module.
 * Health Bars: boss frames can be colored by reaction.
+* Fonts: global settings for all units. Each unit can override them with its own settings, including the font and outline mode.
+* Existing profiles keep their look: units that you have customized, the pet and the boss frames keep their settings as an override. In new profiles only the pet overrides the global settings and the party frames are colored by class.
 
 #### Updated
+* Health Bars and Fonts: all boss frames share their settings, and so do all party frames. The settings of the first one are used.
+* Less CPU usage: health and power events are only used when they are needed.
 * The options are now a separate addon (HealthBarColorOptions) that is included in the download and only loaded when you open the options. HealthBarColor also works with it disabled. Your settings are kept.
 
 #### Fixes
 * Profile import: the error message for an invalid import string is no longer cleared by an immediate UI reload.
 * Pet and boss frames: the health bar color is updated when the pet or boss changes.
 * Hunter pets: the power bar no longer has the mana color after logging in (#40).
+* Textures: party frames keep the custom health bar texture when the group changes.
+* Fonts: the centered health and power text of the party frames use the font settings as well.
 
 ### Version [3.11.0] - 2026-12-21
 #### Added

@@ -42,18 +42,19 @@ local extended_options =
   L["optionHealthValue"],
 }
 
-local units = {"player", "target", "targettarget", "focus", "focustarget", "pet", "boss1", "boss2", "boss3", "boss4", "boss5"}
+local units = {"player", "target", "targettarget", "focus", "focustarget", "pet", "party", "boss"}
 local extended_units =
 {
   target = true,
   targettarget = true,
   focus = true,
   focustarget = true,
+  party = true,
 }
 
 -- Color mode selection and the color pickers for the custom color.
 -- isActive: optional, the options are hidden while it returns false.
-local function addColorOptions(args, moduleName, colorModes, setStatus, setColor, isActive)
+local function addColorOptions(args, moduleName, colorModes, isActive)
   local function hideColorMode()
     return isActive ~= nil and not isActive()
   end
@@ -75,7 +76,7 @@ local function addColorOptions(args, moduleName, colorModes, setStatus, setColor
     type = "select",
     values = colorModes,
     get = "GetStatus",
-    set = setStatus,
+    set = "SetStatus",
     hidden = hideColorMode,
   }
   args.customColorStart =
@@ -85,7 +86,7 @@ local function addColorOptions(args, moduleName, colorModes, setStatus, setColor
     desc = L["gradientStart_desc"],
     type = "color",
     get = "GetColor",
-    set = setColor,
+    set = "SetColor",
     hidden = hideCustomColor,
   }
   args.customColorEnd =
@@ -95,7 +96,7 @@ local function addColorOptions(args, moduleName, colorModes, setStatus, setColor
     desc = L["gradientEnd_desc"],
     type = "color",
     get = "GetColor",
-    set = setColor,
+    set = "SetColor",
     hidden = hideCustomColor,
   }
 end
@@ -104,7 +105,7 @@ end
 options.args.HealthBarColor_global =
 {
   order = 0,
-  name = L["globalHealthBars_name"],
+  name = L["global_name"],
   type = "group",
   inline = true,
   args =
@@ -117,7 +118,7 @@ options.args.HealthBarColor_global =
     },
   },
 }
-addColorOptions(options.args.HealthBarColor_global.args, "HealthBarColor_global", extended_options, "SetGlobalHealthBarStatus", "SetGlobalHealthBarColor")
+addColorOptions(options.args.HealthBarColor_global.args, "HealthBarColor_global", extended_options)
 
 --unit settings, they only have an effect if the unit overrides the global ones
 for order, unit in ipairs(units) do
@@ -134,8 +135,8 @@ for order, unit in ipairs(units) do
       set = "SetStatus",
     },
   }
-  local colorModes = extended_units[unit] and extended_options or unit:match("^boss") and boss_options or basic_options
-  addColorOptions(args, moduleName, colorModes, "SetStatus", "SetColor", function()
+  local colorModes = extended_units[unit] and extended_options or unit == "boss" and boss_options or basic_options
+  addColorOptions(args, moduleName, colorModes, function()
     return addon.db.profile[moduleName].overrideGlobal
   end)
   options.args[moduleName] =

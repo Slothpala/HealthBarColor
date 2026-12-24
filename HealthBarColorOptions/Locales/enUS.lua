@@ -14,9 +14,10 @@ L["optionClassBlizzard"] = "Class / Blizzard green"
 L["optionHealthValue"] = "Health Value"
 L["optionPower"] = "Power Type"
 L["hideOption"] = "Hide"
---Health Bars Tab
-L["globalHealthBars_name"] = "Global"
+--Global settings
+L["global_name"] = "Global"
 L["globalHealthBars_desc"] = "These settings are used by all units that do not override them below."
+L["globalFonts_desc"] = "These settings are used by all units that do not override them. Select a unit above to override them."
 L["overrideGlobal_name"] = "Override Global"
 L["overrideGlobal_desc"] = "Use individual settings for this unit instead of the global ones."
 --Color Tab Labels & Color Picker names
@@ -61,15 +62,8 @@ L["targettarget"] = "Target of Target"
 L["focus"] = "Focus"
 L["focustarget"] = "Target of Focus"
 L["pet"] = "Pet"
-L["boss1"] = "Boss 1"
-L["boss2"] = "Boss 2"
-L["boss3"] = "Boss 3"
-L["boss4"] = "Boss 4"
-L["boss5"] = "Boss 5"
-L["party1"] = "Party 1"
-L["party2"] = "Party 2"
-L["party3"] = "Party 3"
-L["party4"] = "Party 4"
+L["boss"] = "Boss"
+L["party"] = "Party"
 --Powers
 L["MANA"] = "Mana"
 L["RAGE"] = "Rage"
@@ -132,9 +126,6 @@ L["BiggerTargetHealthBar_desc"] = "Resizes the target's health bar to cover the 
 --BiggerFocusHealthBar
 L["BiggerFocusHealthBar_name"] = "BiggerHealthBar"
 L["BiggerFocusHealthBar_desc"] = "Resizes the focus' health bar to cover the health and power area of the focus frame. Hides the focus' power bar."
---PartyColor
-L["PartyColor_name"] = "PartyColor"
-L["PartyColor_desc"] = "Enable class colors for party frames (non raid style)."
 --HideClassPowerBar
 L["HideClassPowerBar_name"] = "HideClassPowerBar"
 L["HideClassPowerBar_desc"] = "Hide the class power bar (Monk Chi Bar, Warlock Soul Shards, Combo Points, etc.)"
