@@ -258,10 +258,19 @@ function ReplacementHealthBarMixin:ApplyDefaultFill()
 end
 
 -- The values can be secret, they are only passed on.
+function ReplacementHealthBarMixin:SyncMinMax()
+  local minVal, maxVal = self.blizzardBar:GetMinMaxValues()
+  self.bar:SetMinMaxValues(minVal, maxVal)
+  local segments = self.segments
+  segments.healAbsorbs:SetMinMaxValues(minVal, maxVal)
+  segments.myHeals:SetMinMaxValues(minVal, maxVal)
+  segments.otherHeals:SetMinMaxValues(minVal, maxVal)
+  segments.damageAbsorbs:SetMinMaxValues(minVal, maxVal)
+end
+
 function ReplacementHealthBarMixin:SyncValues()
-  local blizzardBar = self.blizzardBar
-  self.bar:SetMinMaxValues(blizzardBar:GetMinMaxValues())
-  self.bar:SetValue(blizzardBar:GetValue())
+  self:SyncMinMax()
+  self.bar:SetValue(self.blizzardBar:GetValue())
   self:UpdatePrediction()
 end
 
@@ -282,6 +291,8 @@ function ReplacementHealthBarMixin:AnchorHealthTexts(parent)
 end
 
 function ReplacementHealthBarMixin:RefreshStylingModules()
+  local prevSkip = addonTable.skipTexturesReload
+  addonTable.skipTexturesReload = true
   for _, name in ipairs(stylingModules) do
     local moduleName = name:format(self.hbc_unit.UnitId)
     local module = addon:GetModule(moduleName, true)
@@ -289,6 +300,7 @@ function ReplacementHealthBarMixin:RefreshStylingModules()
       addon:ReloadModule(moduleName)
     end
   end
+  addonTable.skipTexturesReload = prevSkip
 end
 
 function ReplacementHealthBarMixin:Activate()
@@ -305,11 +317,20 @@ function ReplacementHealthBarMixin:Activate()
   self:ApplyDefaultFill()
   self:AnchorHealthTexts(self.textLayer)
   self.textLayer:Show()
-  local function syncValues()
-    self:SyncValues()
-  end
-  self:HookScript(self.blizzardBar, "OnValueChanged", syncValues)
-  self:HookScript(self.blizzardBar, "OnMinMaxChanged", syncValues)
+  self:HookScript(self.blizzardBar, "OnValueChanged", function()
+    if not self.showingReplacement then
+      return
+    end
+    self.bar:SetValue(self.blizzardBar:GetValue())
+    self:UpdatePrediction()
+  end)
+  self:HookScript(self.blizzardBar, "OnMinMaxChanged", function()
+    if not self.showingReplacement then
+      return
+    end
+    self:SyncMinMax()
+    self:UpdatePrediction()
+  end)
   -- Disabling the Textures module puts Blizzard's fill atlas on the bar, which may not fit the layout
   -- (on Forever its transparent margins leave gaps on a bigger bar).
   local texturesModule = addon:GetModule("Textures", true)
@@ -493,9 +514,6 @@ function ReplacementHealthBarMixin:UpdatePrediction()
   local healAbsorbs, healAbsorbsClamped = calculator:GetHealAbsorbs()
 
   local segments = self.segments
-  for _, segment in pairs(segments) do
-    segment:SetMinMaxValues(self.bar:GetMinMaxValues())
-  end
   segments.myHeals:SetValue(myHeals)
   segments.otherHeals:SetValue(otherHeals)
   segments.damageAbsorbs:SetValue(damageAbsorbs)

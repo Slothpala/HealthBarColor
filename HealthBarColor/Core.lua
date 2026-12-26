@@ -1,5 +1,5 @@
 local addonName, addonTable = ...
-addonTable.addon = LibStub("AceAddon-3.0"):NewAddon(addonName, "AceConsole-3.0", "AceSerializer-3.0", "AceEvent-3.0")
+addonTable.addon = LibStub("AceAddon-3.0"):NewAddon(addonName, "AceConsole-3.0", "AceEvent-3.0")
 local addon = addonTable.addon
 addon:SetDefaultModuleState(false)
 addon:SetDefaultModuleLibraries("AceEvent-3.0")
@@ -18,10 +18,16 @@ function addon:OnInitialize()
 end
 
 function addon:OnEnable()
+  -- Each health bar module reloads the Textures module, enabling it once at the end avoids repeated reloads.
+  addonTable.skipTexturesReload = true
   for name, module in self:IterateModules() do
-    if self.db.profile[name].enabled then
+    if name ~= "Textures" and self.db.profile[name].enabled then
       module:Enable()
     end
+  end
+  addonTable.skipTexturesReload = false
+  if self:IsModuleEnabled("Textures") then
+    self:EnableModule("Textures")
   end
 end
 

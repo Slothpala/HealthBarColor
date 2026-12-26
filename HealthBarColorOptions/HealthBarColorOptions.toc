@@ -3,11 +3,22 @@
 ## Author: Slothpala
 ## LoadOnDemand: 1
 ## Dependencies: HealthBarColor
-## OptionalDeps: Ace3, AceGUI-3.0-SharedMediaWidgets, LibDDI-1.0
+## OptionalDeps: Ace3, AceGUI-3.0-SharedMediaWidgets, LibDDI-1.0, LibDeflate
 ## IconTexture: Interface\AddOns\HealthBarColor\Media\Textures\Icon.tga
 
 embeds.xml
-locales.xml
+
+Locales\enUS.lua
+Locales\deDE.lua [AllowLoadTextLocale deDE]
+Locales\esES.lua [AllowLoadTextLocale esES]
+Locales\esMX.lua [AllowLoadTextLocale esMX]
+Locales\frFR.lua [AllowLoadTextLocale frFR]
+Locales\itIT.lua [AllowLoadTextLocale itIT]
+Locales\koKR.lua [AllowLoadTextLocale koKR]
+Locales\ptBR.lua [AllowLoadTextLocale ptBR, ptPT]
+Locales\ruRU.lua [AllowLoadTextLocale ruRU]
+Locales\zhCN.lua [AllowLoadTextLocale zhCN]
+Locales\zhTW.lua [AllowLoadTextLocale zhTW]
 
 Init.lua
 OptionsHandler.lua
