@@ -41,7 +41,7 @@ end
 
 function healthBarModule:OnDisable()
   for _, hbc_unit in ipairs(addon:GetUnitsBySettingsName(self.settingsName)) do
-    hbc_unit.updateFullCallbacks["update_health_bar_color"] = function () end
+    hbc_unit.updateFullCallbacks["update_health_bar_color"] = nil
     hbc_unit:SetHealthCallback("update_health_bar_color", nil)
     hbc_unit:RestoreHealthBarToDefault()
   end

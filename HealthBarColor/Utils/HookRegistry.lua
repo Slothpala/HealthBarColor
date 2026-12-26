@@ -8,10 +8,6 @@ local tostring = tostring
 local next = next
 local pairs = pairs
 
-local doNothing = function()
-  return  --from personal testing return end was slightly faster than an empty function
-end
-
 local hooked = {}
 local callbacks = {}
 local registry = {}
@@ -25,15 +21,16 @@ function HooksMixin:HookScript(frame, handler, callback)
   if not callbacks[frame][handler] then
     callbacks[frame][handler] = {}
   end
-  callbacks[frame][handler][self] = func
+  local handlerCallbacks = callbacks[frame][handler]
+  handlerCallbacks[self] = func
   if not hooked[frame] or not hooked[frame][handler] then
     frame:HookScript(handler, function(...)
-      for key, callback in next, callbacks[frame][handler] do
-        callback(...)
+      for _, cb in next, handlerCallbacks do
+        cb(...)
       end
     end)
     if not hooked[frame] then
-        hooked[frame] = {}
+      hooked[frame] = {}
     end
     hooked[frame][handler] = true
   end
@@ -66,11 +63,12 @@ function HooksMixin:HookFunc(arg1, arg2, arg3)
   if not callbacks[obj][functionName] then
     callbacks[obj][functionName] = {}
   end
-  callbacks[obj][functionName][self] = hookfunc
+  local funcCallbacks = callbacks[obj][functionName]
+  funcCallbacks[self] = hookfunc
   if not hooked[obj] or not hooked[obj][functionName] then
     hooksecurefunc(obj, functionName, function(...)
-      for key, callback in next, callbacks[obj][functionName] do
-        callback(...)
+      for _, cb in next, funcCallbacks do
+        cb(...)
       end
     end)
     if not hooked[obj] then
@@ -92,7 +90,8 @@ function HooksMixin:DisableHooks()
   if not registry[self] then
     return
   end
-  for _,id in pairs(registry[self]) do
-    callbacks[id.key1][id.key2][self] = doNothing
+  for id, entry in pairs(registry[self]) do
+    callbacks[entry.key1][entry.key2][self] = nil
+    registry[self][id] = nil
   end
 end

@@ -152,14 +152,16 @@ end
   adapt to changes made by Blizzard.
 ]]
 function hbc_unit:PrepareHealthBarTexture()
+  if not self.overAbsorbGlow and not self.tiledFillOverlay then
+    return
+  end
   local layer, sublayer = self.healthBarTexture:GetDrawLayer()
-  for k, v in pairs(
-    {
-      self.overAbsorbGlow,
-      self.tiledFillOverlay,
-    }
-  ) do
-    v:SetDrawLayer(layer, ( sublayer + 1 ) )
+  local overlaySublayer = sublayer + 1
+  if self.overAbsorbGlow then
+    self.overAbsorbGlow:SetDrawLayer(layer, overlaySublayer)
+  end
+  if self.tiledFillOverlay then
+    self.tiledFillOverlay:SetDrawLayer(layer, overlaySublayer)
   end
 end
 
@@ -329,20 +331,36 @@ function hbc_unit:SetNameToCustomColor(color)
   self.nameText:SetTextColor(color.r, color.g, color.b, color.a)
 end
 
+local function set_texts_font(left, middle, right, font, fontSize, flags)
+  if left then
+    left:SetFont(font, fontSize, flags)
+  end
+  if middle then
+    middle:SetFont(font, fontSize, flags)
+  end
+  if right then
+    right:SetFont(font, fontSize, flags)
+  end
+end
+
+local function set_texts_color(left, middle, right, r, g, b, a)
+  if left then
+    left:SetTextColor(r, g, b, a)
+  end
+  if middle then
+    middle:SetTextColor(r, g, b, a)
+  end
+  if right then
+    right:SetTextColor(r, g, b, a)
+  end
+end
+
 --[[
   Health Text
   ]]
 
 function hbc_unit:SetHealthTextFont(font, fontSize, outlinemode)
-  for _, text in pairs(
-    {
-      self.healthTextLeft,
-      self.healthTextMiddle,
-      self.healthTextRight
-    }
-  ) do
-    text:SetFont(font, fontSize, addon:NormalizeFontFlags(outlinemode))
-  end
+  set_texts_font(self.healthTextLeft, self.healthTextMiddle, self.healthTextRight, font, fontSize, addon:NormalizeFontFlags(outlinemode))
 end
 
 function hbc_unit:SetHealthTextToClassColor()
@@ -351,40 +369,16 @@ function hbc_unit:SetHealthTextToClassColor()
     return
   end
   local r, g, b, a = get_class_color_rgba(self)
-  for _, text in pairs(
-    {
-      self.healthTextLeft,
-      self.healthTextMiddle,
-      self.healthTextRight
-    }
-  ) do
-    text:SetTextColor(r, g, b, a)
-  end
+  set_texts_color(self.healthTextLeft, self.healthTextMiddle, self.healthTextRight, r, g, b, a)
 end
 
 function hbc_unit:SetHealthTextToReactionColor()
   local color = addonTable.reactionColors[self.reaction].reactionColor
-  for _, text in pairs(
-    {
-      self.healthTextLeft,
-      self.healthTextMiddle,
-      self.healthTextRight
-    }
-  ) do
-    text:SetTextColor(color.r, color.g, color.b, color.a)
-  end
+  set_texts_color(self.healthTextLeft, self.healthTextMiddle, self.healthTextRight, color.r, color.g, color.b, color.a)
 end
 
 function hbc_unit:SetHealthTextToCustomColor(color)
-  for _, text in pairs(
-    {
-      self.healthTextLeft,
-      self.healthTextMiddle,
-      self.healthTextRight
-    }
-  ) do
-    text:SetTextColor(color.r, color.g, color.b, color.a)
-  end
+  set_texts_color(self.healthTextLeft, self.healthTextMiddle, self.healthTextRight, color.r, color.g, color.b, color.a)
 end
 
 --[[
@@ -392,15 +386,7 @@ end
   ]]
 
 function hbc_unit:SetPowerTextFont(font, fontSize, outlinemode)
-  for _, text in pairs(
-    {
-      self.powerBarTextLeft,
-      self.powerBarTextMiddle,
-      self.powerBarTextRight
-    }
-  ) do
-    text:SetFont(font, fontSize, addon:NormalizeFontFlags(outlinemode))
-  end
+  set_texts_font(self.powerBarTextLeft, self.powerBarTextMiddle, self.powerBarTextRight, font, fontSize, addon:NormalizeFontFlags(outlinemode))
 end
 
 -- Same fallback as SetPowerBarColor: not every power type has an addon color (e.g. vehicles with FUEL or AMMOSLOT).
@@ -410,27 +396,11 @@ end
 
 function hbc_unit:SetPowerTextToPowerColor()
   local color = get_power_color(self.powerToken)
-  for _, text in pairs(
-    {
-      self.powerBarTextLeft,
-      self.powerBarTextMiddle,
-      self.powerBarTextRight
-    }
-  ) do
-    text:SetTextColor(color.r, color.g, color.b, color.a)
-  end
+  set_texts_color(self.powerBarTextLeft, self.powerBarTextMiddle, self.powerBarTextRight, color.r, color.g, color.b, color.a)
 end
 
 function hbc_unit:SetPowerTextToCustomColor(color)
-  for _, text in pairs(
-    {
-      self.powerBarTextLeft,
-      self.powerBarTextMiddle,
-      self.powerBarTextRight
-    }
-  ) do
-    text:SetTextColor(color.r, color.g, color.b, color.a)
-  end
+  set_texts_color(self.powerBarTextLeft, self.powerBarTextMiddle, self.powerBarTextRight, color.r, color.g, color.b, color.a)
 end
 
 --[[
@@ -439,15 +409,7 @@ end
   ]]
 
 function hbc_unit:SetAlternatePowerTextFont(font, fontSize, outlinemode)
-  for _, text in pairs(
-    {
-      self.alternatePowerBarTextLeft,
-      self.alternatePowerBarTextMiddle,
-      self.alternatePowerBarTextRight
-    }
-  ) do
-    text:SetFont(font, fontSize, addon:NormalizeFontFlags(outlinemode))
-  end
+  set_texts_font(self.alternatePowerBarTextLeft, self.alternatePowerBarTextMiddle, self.alternatePowerBarTextRight, font, fontSize, addon:NormalizeFontFlags(outlinemode))
 end
 
 -- Color of the power that the alternate power bar shows.
@@ -461,15 +423,7 @@ function hbc_unit:GetAlternatePowerColor()
 end
 
 function hbc_unit:SetAlternatePowerTextToCustomColor(color)
-  for _, text in pairs(
-    {
-      self.alternatePowerBarTextLeft,
-      self.alternatePowerBarTextMiddle,
-      self.alternatePowerBarTextRight
-    }
-  ) do
-    text:SetTextColor(color.r, color.g, color.b, color.a)
-  end
+  set_texts_color(self.alternatePowerBarTextLeft, self.alternatePowerBarTextMiddle, self.alternatePowerBarTextRight, color.r, color.g, color.b, color.a)
 end
 
 --Glow
